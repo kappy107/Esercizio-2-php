@@ -4,7 +4,7 @@
 // Entry point dell'applicazione CLI: è lo script che esegui con `php app.php ...`.
 // Gestisce il caricamento della configurazione, il parsing degli argomenti e l'esecuzione dei comandi.
 // Abilita il controllo stretto dei tipi per ridurre ambiguità e bug.
-declare(strict_types=1);
+declare(strict_types=0);
 
 // Importa le funzioni helper (load_config, parse_args, log_event, ...).
 // __DIR__ è la cartella in cui si trova questo file, quindi i percorsi sono relativi al progetto.
@@ -16,7 +16,7 @@ try {
     // 1) Caricamento configurazione
     $cfg = load_config(__DIR__ . '/config.php');
     // 2) Parsing degli argomenti della riga di comando
-    [$cmd, $opts] = parse_args($argv, (bool)$cfg['strict']);
+    [$cmd, $opts] = parse_cli_args($argv, (bool)$cfg['strict']);
 
 
     // 3) Comando di aiuto: stampa una mini guida e termina con exit code 0 (successo).
