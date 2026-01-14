@@ -46,7 +46,7 @@ try {
             throw new InvalidArgumentException("Missing --user or --action");
         }
 
-        log_event($cfg , 'audit.event', ['user' => $user, 'action' => $action ,'level' => $level]);
+        log_event($cfg ,$level, 'audit.event', ['user' => $user, 'action' => $action ]);
         echo "ok\n";
         exit(0);
     }
