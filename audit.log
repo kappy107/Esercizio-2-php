@@ -1,3 +1,4 @@
 [2026-01-14T09:12:48+00:00] error app.error {"msg":"log_event(): Argument #3 ($message) must be of type string, array given, called in C:\\Users\\franc\\Desktop\\esercizio-2\\Esercizio-2-php\\app.php on line 49"}txt
 [2026-01-14T09:13:12+00:00] error app.error {"msg":"log_event(): Argument #3 ($message) must be of type string, array given, called in C:\\Users\\franc\\Desktop\\esercizio-2\\Esercizio-2-php\\app.php on line 49"}txt
 [2026-01-14T09:16:18+00:00] info audit.event {"user":"kappy","action":"a"}txt
+[2026-01-14T09:45:18+00:00] info audit.event {"user":"U","action":"A"}txt

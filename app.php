@@ -25,6 +25,7 @@ try {
         echo "Commands:\n";
         echo "  audit:ping                 healthcheck\n";
         echo "  audit:log --user=U --action=A   write an audit log event\n";
+        echo "  audit:whoami --user=U print current user" ;
         exit(0);
     }
 
@@ -42,15 +43,23 @@ try {
         $action = $opts['action'] ?? null;
         $level = $opts['level'] ?? null;
 
+
         if (!$user || !$action) {
             throw new InvalidArgumentException("Missing --user or --action");
         }
+    
+    
 
         log_event($cfg ,$level, 'audit.event', ['user' => $user, 'action' => $action ]);
         echo "ok\n";
         exit(0);
     }
 
+   if ($cmd === 'audit:whoami') {
+        $user = $opts['user'] ?? null;
+        echo "ma $user\n";
+        exit(0);
+    }
 
     // Se arriviamo qui, il comando non è supportato: generiamo un'eccezione.
     throw new InvalidArgumentException("Unknown command: {$cmd}");
